@@ -281,6 +281,18 @@ html.rm .hbg-in .hvid{display:none}
 .cat .hbwrap{max-width:860px;margin:clamp(36px,5vw,64px) auto 0;background:#fbf7f0;color:#1a1410;border-radius:20px;padding:clamp(14px,2.4vw,30px);text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.18);min-height:200px}
 .cat .hbwrap{background:#fff!important;overflow:hidden}.cat .hbwrap iframe{display:block;position:static!important;left:auto!important;margin:0!important;width:100%!important;max-width:100%!important;border:0}
 @media(max-width:760px){.cat .hbwrap{border-radius:16px;padding:10px}}
+</style><style>
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mlist{max-width:760px;margin:0 auto clamp(70px,8vw,110px);background:var(--red);color:var(--cream);border-radius:24px;padding:clamp(34px,4.5vw,56px) clamp(20px,4vw,56px);box-shadow:0 22px 50px rgba(120,20,20,.22)}
+.mlist .mlh{font-size:clamp(44px,6vw,84px);line-height:.9;margin:0 0 14px;letter-spacing:.02em}
+.mlist .mlp{font-size:clamp(16px,1.3vw,19px);line-height:1.45;margin:0 auto 26px;max-width:520px;opacity:.95}
+.mlf{display:flex;gap:12px;justify-content:center;align-items:stretch;max-width:600px;margin:0 auto}
+.mlf input[type=email]{flex:1 1 auto;min-width:0;font:inherit;font-size:18px;padding:14px 18px;border:0;border-radius:6px;background:var(--cream);color:var(--ink)}
+.mlf input[type=email]:focus{outline:3px solid var(--gold);outline-offset:2px}
+.mlf .rib{border:0;cursor:pointer;white-space:nowrap}
+.mlf .hp{position:absolute;left:-5000px}
+.mlist .mlmsg{min-height:1.4em;margin:16px 0 0;font-weight:600;font-size:16px}
+@media(max-width:560px){.mlf{flex-direction:column}.mlf .rib{width:100%}.mlist{border-radius:18px}}
 </style></head><body class="home">
 <header class="hdr">
  <nav aria-label="Primary"><a class="dk" href="https://order.toasttab.com/online/buccis-italian-scratch-kitchen-320-west-center-street">Order online</a><a class="dk" href="#events">Events</a><a class="dk" href="#catering">Catering</a></nav>
@@ -423,6 +435,18 @@ html.rm .hbg-in .hvid{display:none}
 </section>
 </main>
 <footer class="foot">
+ <div class="mlist" id="mailing-list">
+  <h2 class="mlh">Join the list</h2>
+  <p class="mlp">Specials, new dishes, events and Christmas Bar nights. A few emails a month, no spam.</p>
+  <form class="mlf" action="https://brunchplz.us6.list-manage.com/subscribe/post?u=397256d323694d86339e0624b&amp;id=d661fb8c2c" method="post" target="_blank" novalidate>
+   <label class="vh" for="mce-EMAIL">Email address</label>
+   <input type="email" name="EMAIL" id="mce-EMAIL" placeholder="you@email.com" autocomplete="email" required>
+   <input type="hidden" name="tags" value="413">
+   <div class="hp" aria-hidden="true"><input type="text" name="b_397256d323694d86339e0624b_d661fb8c2c" tabindex="-1" value="" autocomplete="off"></div>
+   <button class="rib y" type="submit">Sign me up</button>
+  </form>
+  <p class="mlmsg" role="status" aria-live="polite"></p>
+ </div>
  <p class="soc"><a href="https://www.instagram.com/buccisitalian">Instagram</a><a href="https://www.facebook.com/BuccisScratchKitchen/">Facebook</a></p>
  <h2 class="fbig">Made from scratch<br>Made in Marion</h2>
  <p class="addr">Bucci’s Italian Scratch Kitchen<br>320 W. Center Street · Marion, OH 43302 · <a class="tel" href="tel:+17406610042">740-661-0042</a><br><a class="tel" href="mailto:eat@buccisitalian.com">eat@buccisitalian.com</a></p>
@@ -468,4 +492,15 @@ var q=location.search.match(/world=(\d)/);show(q?+q[1]:0);vis();
 })();
 </script>
 <script>(function(h,b,s,n,i,p,e,t){h._HB_=h._HB_||{};h._HB_.pid=i;t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);})(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","679cee64f48870002c657825");</script>
+<script>(function(){var f=document.querySelector('.mlf');if(!f)return;var m=document.querySelector('.mlmsg'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var em=f.EMAIL.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please enter a valid email address.';f.EMAIL.focus();return}
+ if(f.querySelector('.hp input').value)return;b.disabled=true;m.textContent='Signing you up…';
+ var cb='mc'+Date.now(),sc=document.createElement('script'),done=false;
+ window[cb]=function(r){done=true;b.disabled=false;delete window[cb];sc.remove();
+  if(r&&r.result==='success'){m.textContent='You’re on the list. Grazie!';f.reset()}
+  else{var t=String((r&&r.msg)||'Something went wrong. Please try again.').replace(/<[^>]*>/g,'').replace(/^\d+ - /,'');m.textContent=/already subscribed/i.test(t)?'You’re already on the list. Grazie!':t}};
+ var q=new URLSearchParams(new FormData(f));q.set('c',cb);
+ sc.src=f.action+'&'+q.toString();
+ sc.onerror=function(){if(!done){b.disabled=false;m.textContent='Couldn’t reach the signup service. Please try again.'}};
+ document.body.appendChild(sc);});})();</script>
 </body></html>
