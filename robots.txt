@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /tv2/
+Disallow: /tv/
 
 Sitemap: https://www.buccisitalian.com/sitemap.xml
