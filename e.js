@@ -119,7 +119,26 @@
       var src=DISH_IMG[d.n], pic=src?'<img class="di" src="'+src+'" alt="'+esc(d.n)+'" width="800" height="1000">':'';
       return '<article class="dcard'+(src?' has-pic':'')+'" tabindex="0" style="--tb:'+c[0]+';--tf:'+c[1]+'"><div class="dt"><div class="mq" aria-hidden="true"><div class="mqi">'+lines+'</div></div>'+pic+(src?'':'<div class="dm dl" aria-hidden="true">'+ini+'</div>')+'</div><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
   };
-  // stacked panels now scroll normally (no sticky pinning) — nothing to do here
+  // pinned panels (Alex, Dec 11 pm): ONLY "Pull up a chair" + "Our history" (.pin) stick, bottom-aligned if taller than the screen, so the next section scrolls over them. Everything else scrolls normally.
+  var pins=[].slice.call(document.querySelectorAll('.sec.pin'));
+  function setPins(){var vh=innerHeight,bb=document.querySelector('.bbar'),bh=(bb&&getComputedStyle(bb).display!='none')?bb.offsetHeight:0;
+    pins.forEach(function(el){el.style.top=Math.min(0,vh-bh-el.offsetHeight)+'px'})}
+  if(pins.length&&!rm){
+    html.classList.add('pinning');setPins();addEventListener('resize',setPins);addEventListener('load',setPins);
+    if('ResizeObserver' in window){var pro=new ResizeObserver(setPins);pins.forEach(function(el){pro.observe(el)})}
+    // anchor links to a pinned panel: scroll to its natural (unstuck) spot
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;
+      var m=(a.getAttribute('href')||'').match(/^(?:index\.html|\.\/)?#(.+)$/);if(!m)return;
+      var el=document.getElementById(m[1]);if(!el||!el.classList.contains('pin'))return;
+      e.preventDefault();
+      var par=el.parentNode,y=par.getBoundingClientRect().top+window.scrollY,n=par.firstElementChild;
+      while(n&&n!==el){var cs=getComputedStyle(n);y+=n.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);n=n.nextElementSibling}
+      y+=parseFloat(getComputedStyle(el).marginTop)||0;
+      var mt=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+      scrollTo({top:Math.max(0,y-mt),behavior:'smooth'});history.replaceState(null,'','#'+m[1]);
+    });
+  }
   window.__onScroll=onScroll;
   // review rotator under the hero
   var wrap=document.querySelector('[data-rotator]');
@@ -181,4 +200,28 @@
   var vis=false;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;vis&&!document.hidden?play():v.pause()})},{rootMargin:'150px'}).observe(v)}else vis=true
   document.addEventListener('visibilitychange',function(){document.hidden?v.pause():vis&&play()});
+})();
+
+/* header text animations (Alex, Dec 11): display headers glide up + fade in as they enter; hero headline on load.
+   Safe by design: class only added when motion is allowed + IO exists; anything on screen reveals at once; a timer failsafe reveals everything. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search)||!('IntersectionObserver' in window))return;
+  var SEL='main .hero .what,main h1,main h2,main .hkick,main .lead,main .ctitle,main .clead,main .wblurb,main .wcat,main .ceb,main .kick,main .note';
+  var els=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.closest('.ovl,.hdr,.hmark,.bbar,.dcard,.slides,blockquote')});
+  if(!els.length)return;
+  var SUB=/(^|\s)(lead|ctitle|clead|wblurb|note|what)(\s|$)/;
+  els.forEach(function(e){e.classList.add('hx');var d=0;
+    if(e.closest('.hero')){d=e.classList.contains('hkick')?0.05:(e.tagName=='H1'?0.15:0.3)}
+    else if(SUB.test(e.className))d=0.12;
+    if(d)e.style.setProperty('--hxd',d+'s')});
+  document.documentElement.classList.add('hx');
+  function show(e){e.classList.add('hx-in')}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target)}})},{threshold:0,rootMargin:'0px 0px 8% 0px'});
+  var vh=innerHeight;
+  requestAnimationFrame(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0)show(e);else io.observe(e)})});
+  // failsafe: never leave a header hidden (e.g. jump-links, odd browsers)
+  function sweep(){var h=innerHeight;els.forEach(function(e){if(!e.classList.contains('hx-in')&&e.getBoundingClientRect().top<h*1.1)show(e)})}
+  addEventListener('hashchange',function(){setTimeout(sweep,50)});
+  addEventListener('scroll',function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,250)},{passive:true});
+  setTimeout(sweep,2500);
 })();
