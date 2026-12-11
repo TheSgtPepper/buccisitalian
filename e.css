@@ -273,11 +273,3 @@ html.hx .hx.hx-in{opacity:1;transform:none}
 /* pin ONLY Pull up a chair + Our history (Alex, Dec 11 pm); JS sets top (bottom-aligned) and adds html.pinning. Reduced motion/static: normal scroll */
 html.pinning .sec.stk.pin{position:sticky;z-index:0}
 html.static .sec.stk.pin,html.rm .sec.stk.pin{position:relative!important;top:auto!important}
-
-/* header line-art emblems (Alex, Dec 11): single-colour, inherit section ink */
-.hil{display:block;width:clamp(150px,13vw,210px);margin:0 auto clamp(10px,1.2vw,18px);color:inherit;line-height:0;opacity:.92}
-.hil svg{display:block;width:100%;height:auto;overflow:visible}
-.hil svg *{vector-effect:non-scaling-stroke}
-.ctp .hil,.jt .hil{margin-left:0;margin-right:0}
-#wci:empty{display:none}
-@media(max-width:760px){.hil{width:136px;margin-bottom:10px}}

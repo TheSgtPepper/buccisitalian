@@ -206,7 +206,7 @@
    Safe by design: class only added when motion is allowed + IO exists; anything on screen reveals at once; a timer failsafe reveals everything. */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search)||!('IntersectionObserver' in window))return;
-  var SEL='main .hil,main .hero .what,main h1,main h2,main .hkick,main .lead,main .ctitle,main .clead,main .wblurb,main .wcat,main .ceb,main .kick,main .note';
+  var SEL='main .hero .what,main h1,main h2,main .hkick,main .lead,main .ctitle,main .clead,main .wblurb,main .wcat,main .ceb,main .kick,main .note';
   var els=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.closest('.ovl,.hdr,.hmark,.bbar,.dcard,.slides,blockquote')});
   if(!els.length)return;
   var SUB=/(^|\s)(lead|ctitle|clead|wblurb|note|what)(\s|$)/;
