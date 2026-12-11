@@ -174,23 +174,11 @@
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{rootMargin:'100px'}).observe(document.getElementById('history'))}
 })();
 
-/* Brunch, Please! flipbook reel (Alex, Dec 11): lazy-loads 7 frames near view, hard-cuts every 0.8s over the lead photo, pauses off-screen; reduced-motion/static keeps the lead frame */
+/* Brunch, Please! video reel (Alex, Dec 11): muted loop plays only while on screen; reduced-motion/static keeps the poster frame */
 (function(){
-  var ph=document.querySelector('#brunch .ph'),box=ph&&ph.querySelector('.flip');if(!box)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))return;
-  var fr=[].slice.call(box.querySelectorAll('img')),i=0,t=0,loaded=false,vis=false;
-  function load(){if(loaded)return;loaded=true;fr.forEach(function(im){im.src=im.getAttribute('data-src')})}
-  function step(){
-    var n=(i+1)%(fr.length+1),nx=fr[n-1];
-    if(nx&&!(nx.complete&&nx.naturalWidth))return; /* wait for frame */
-    if(i)fr[i-1].classList.remove('on');if(n)nx.classList.add('on');i=n;
-    ph.classList.remove('tick');void ph.offsetWidth;ph.classList.add('tick');
-  }
-  function run(){if(!t&&vis&&!document.hidden){ph.classList.add('fl');t=setInterval(step,800)}}
-  function stop(){if(t){clearInterval(t);t=0}}
-  document.addEventListener('visibilitychange',function(){document.hidden?stop():run()});
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load()})},{rootMargin:'900px 0px'}).observe(ph);
-    new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;vis?setTimeout(run,350):stop()})},{threshold:.35}).observe(ph);
-  }else{load();vis=true;run()}
+  var v=document.querySelector('#brunch video.bv');if(!v)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search)){v.removeAttribute('autoplay');v.pause();v.preload='none';return}
+  var vis=false;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;vis&&!document.hidden?play():v.pause()})},{rootMargin:'150px'}).observe(v)}else vis=true
+  document.addEventListener('visibilitychange',function(){document.hidden?v.pause():vis&&play()});
 })();
