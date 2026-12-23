@@ -1,13 +1,18 @@
-/* Christmas Bar floating reservation card (Dec 22-23, 2026). Loaded only on public guest pages. */
+/* Holiday floating card (Dec 23-25, 2026): Gift Cards + Christmas Bar. Loaded only on public guest pages. */
 .xbcard{position:fixed;right:20px;bottom:24px;z-index:54;width:320px;max-width:calc(100vw - 40px);background:var(--cream,#f6f0e6);color:var(--ink,#1c1714);border:2px solid var(--red,#b3202a);border-radius:4px;box-shadow:0 14px 34px rgba(28,23,20,.28);overflow:hidden;font-family:var(--sans,'Bricolage Grotesque',Helvetica,sans-serif);opacity:0;transform:translate3d(0,18px,0);transition:opacity .45s ease,transform .55s cubic-bezier(.19,1,.22,1)}
 .xbcard.in{opacity:1;transform:none}
 .xbcard .xb-top{height:6px;background:repeating-linear-gradient(90deg,var(--red,#b3202a) 0 14px,var(--green,#1f5a3a) 14px 28px,var(--yellow,#f5b314) 28px 42px)}
-.xbcard .xb-in{padding:15px 18px 18px}
-.xbcard .xb-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green,#1f5a3a);margin:0 32px 6px 0}
-.xbcard .xb-h{font-family:var(--display,'Barlow Condensed Bucci',Helvetica,sans-serif);font-weight:800;font-variation-settings:'wdth' 78,'opsz' 96;text-transform:uppercase;line-height:.88;letter-spacing:-.005em;font-size:32px;color:var(--red,#b3202a);margin:0 0 9px}
-.xbcard .xb-d{font-size:14px;line-height:1.35;font-weight:500;margin:0 0 13px;color:var(--ink,#1c1714)}
-.xbcard .xb-cta{display:inline-block;background:var(--red,#b3202a);color:var(--cream,#f6f0e6);font-family:var(--display,'Barlow Condensed Bucci',Helvetica,sans-serif);font-weight:800;font-variation-settings:'wdth' 82,'opsz' 36;text-transform:uppercase;font-size:18px;letter-spacing:.03em;padding:10px 28px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%);transition:transform .25s,background .25s;white-space:nowrap}
+.xbcard .xb-in{padding:14px 18px 16px}
+.xbcard .xb-kicker{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green,#1f5a3a);margin:0 32px 5px 0}
+.xbcard .xb-h{font-family:var(--display,'Barlow Condensed Bucci',Helvetica,sans-serif);font-weight:800;font-variation-settings:'wdth' 78,'opsz' 96;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:28px;color:var(--red,#b3202a);margin:0 0 6px}
+.xbcard .xb-d{font-size:13.5px;line-height:1.35;font-weight:500;margin:0 0 11px;color:var(--ink,#1c1714)}
+.xbcard .xb-cta{display:inline-block;background:var(--red,#b3202a);color:var(--cream,#f6f0e6);font-family:var(--display,'Barlow Condensed Bucci',Helvetica,sans-serif);font-weight:800;font-variation-settings:'wdth' 82,'opsz' 36;text-transform:uppercase;font-size:17px;letter-spacing:.03em;padding:9px 26px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%);transition:transform .25s,background .25s;white-space:nowrap}
 .xbcard .xb-cta:hover,.xbcard .xb-cta:focus-visible{transform:translateY(-2px) rotate(-1.5deg);background:var(--red2,#8f1620)}
+.xbcard .xb-cb{margin-top:13px;padding-top:12px;border-top:1px solid rgba(179,32,42,.3)}
+.xbcard .xb-cb .xb-kicker{margin-right:0}
+.xbcard .xb-cta2{background:transparent;color:var(--red,#b3202a);box-shadow:inset 0 0 0 2px var(--red,#b3202a);clip-path:none;padding:7px 22px}
+.xbcard .xb-cta2:hover,.xbcard .xb-cta2:focus-visible{background:var(--red,#b3202a);color:var(--cream,#f6f0e6)}
+.xbcard.xb-gconly .xb-h{font-size:32px}
 .xbcard .xb-x{position:absolute;top:12px;right:8px;width:34px;height:34px;border:0;background:transparent;color:var(--red,#b3202a);font:400 28px/32px var(--sans,Helvetica,sans-serif);cursor:pointer;border-radius:50%;display:grid;place-items:center;padding:0}
 .xbcard .xb-x:hover,.xbcard .xb-x:focus-visible{background:rgba(179,32,42,.1)}
 .xbcard .xb-x:focus-visible,.xbcard .xb-cta:focus-visible{outline:2px solid var(--red,#b3202a);outline-offset:2px}
@@ -15,11 +20,22 @@ body.menu-open .xbcard{opacity:0;pointer-events:none}
 @media(max-width:760px){
 .xbcard{right:10px;left:10px;width:auto;max-width:none;bottom:calc(58px + env(safe-area-inset-bottom) + 10px)}
 .xbcard .xb-top{height:5px}
-.xbcard .xb-in{padding:11px 14px 12px}
-.xbcard .xb-kicker{margin:0 34px 3px 0;font-size:10px}
-.xbcard .xb-h{font-size:23px;margin:0 0 5px}
-.xbcard .xb-d{font-size:12.5px;margin:0 0 9px}
-.xbcard .xb-cta{font-size:16px;padding:8px 24px}
+.xbcard .xb-in{padding:10px 12px 11px}
+.xbcard .xb-kicker{margin:0 30px 3px 0;font-size:9.5px}
+.xbcard .xb-h{font-size:22px;margin:0 0 4px}
+.xbcard .xb-d{font-size:12px;margin:0 0 8px}
+.xbcard .xb-cta{font-size:15px;padding:7px 20px}
 .xbcard .xb-x{top:8px}
+/* both offers: two compact side-by-side columns so the card stays short and never covers the hero */
+.xbcard.xb-both .xb-in{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.xbcard.xb-both .xb-sec{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.xbcard.xb-both .xb-cb{margin-top:0;padding-top:0;border-top:0;border-left:1px solid rgba(179,32,42,.3);padding-left:12px}
+.xbcard.xb-both .xb-kicker{margin-right:0;letter-spacing:.1em}
+.xbcard.xb-both .xb-gc .xb-kicker{margin-right:26px}
+.xbcard.xb-both .xb-h{font-size:20px}
+.xbcard.xb-both .xb-d{flex:1 1 auto}
+.xbcard.xb-both .xb-cta{font-size:14px;padding:7px 12px;letter-spacing:.02em}
+.xbcard.xb-both .xb-cta2{padding:5px 10px}
 }
+@media(max-width:360px){.xbcard.xb-both .xb-h{font-size:18px}.xbcard.xb-both .xb-cta{font-size:13px;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.xbcard{transition:none}}

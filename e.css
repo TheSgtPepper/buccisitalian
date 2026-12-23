@@ -273,3 +273,5 @@ html.hx .hx.hx-in{opacity:1;transform:none}
 /* pin ONLY Pull up a chair + Our history (Alex, Dec 11 pm); JS sets top (bottom-aligned) and adds html.pinning. Reduced motion/static: normal scroll */
 html.pinning .sec.stk.pin{position:sticky;z-index:0}
 html.static .sec.stk.pin,html.rm .sec.stk.pin{position:relative!important;top:auto!important}
+/* Gift Cards nav link (Dec 23, 2026): hidden at tablet widths (761-1099px) where it would crowd the centered logo; it stays in the menu drawer + footer */
+@media(min-width:761px) and (max-width:1099px){.hdr nav a.nav-gc{display:none}}
