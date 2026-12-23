@@ -275,3 +275,32 @@ html.pinning .sec.stk.pin{position:sticky;z-index:0}
 html.static .sec.stk.pin,html.rm .sec.stk.pin{position:relative!important;top:auto!important}
 /* Gift Cards nav link (Dec 23, 2026): hidden at tablet widths (761-1099px) where it would crowd the centered logo; it stays in the menu drawer + footer */
 @media(min-width:761px) and (max-width:1099px){.hdr nav a.nav-gc{display:none}}
+
+/* ===== Compliance pass (Dec 23, 2026): skip link, focus visibility, WCAG AA contrast, legal footer links, signup disclosure ===== */
+.skip{position:fixed;top:10px;left:50%;transform:translate(-50%,-160%);z-index:200;background:var(--cream);color:var(--red2);font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:12px 22px;border-radius:999px;box-shadow:0 0 0 3px var(--red2),0 8px 20px rgba(0,0,0,.25);transition:transform .2s}
+.skip:focus,.skip:focus-visible{transform:translate(-50%,0);outline:none}
+main:focus{outline:none}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink)}
+.hmark:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--cream)}
+.ovl a:focus-visible{outline-color:var(--cream);box-shadow:0 0 0 3px var(--red),0 0 0 6px var(--cream)}
+/* lighter vintage gold for text and lines on dark red / photo backgrounds (same gold family, AA contrast) */
+.hdr nav{color:var(--navc,var(--cream))}
+.hm-lines i{background:#ecd9ac}
+.ovl a.big:hover,.ovl a.big:focus-visible{color:#ecd9ac}
+/* footer small print + "The family:" label */
+.foot .fine{color:#5c5045}
+.foot .ffam span{opacity:1;color:var(--red2)}
+.foot .legal-links{margin:14px 0 0;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.foot .legal-links a{color:var(--red2);border-bottom:1px solid currentColor;padding-bottom:1px}
+.mlist .mldisc{font-size:14px;line-height:1.5;margin:14px auto 0;max-width:520px;color:#5c5045;font-weight:500}
+/* closed menu is hidden from keyboard and screen readers (set by e.js) */
+.ovl[inert]{visibility:hidden;transition:clip-path .7s cubic-bezier(.8,0,.2,1),visibility 0s .7s}
+
+/* compliance: deep brand red (--red2) for small/normal red text on yellow, pink and blue backgrounds */
+section.hist{color:var(--red2)}
+section.br{color:var(--red2)}
+section.cat{color:var(--red2)}
+section.fam{color:var(--red2)}
+.foot .ffam span{opacity:1!important;color:var(--red2)!important}
+.rib.y{color:var(--red2)}
+.mlist .mldisc{color:#f6d6d2}

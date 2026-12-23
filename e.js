@@ -31,8 +31,8 @@
     if(dark===lastTone)return;lastTone=dark;
     var cs=hdr.style;
     /* Don Molinico gold #c4a263 nav (Alex, Dec 10); red on yellow AND Brunch pink panels where gold would vanish (Alex, Dec 11) */
-    if(dark==='y'){cs.setProperty('--navc','#b3202a');cs.setProperty('--navb','#f6f0e6')}
-    else{cs.setProperty('--navc','#c4a263');cs.setProperty('--navb','#141210')}
+    if(dark==='y'||dark===false){cs.setProperty('--navc','#b3202a');cs.setProperty('--navb','#f6f0e6')} /* compliance: red on light backgrounds (gold failed AA there) */
+    else{cs.setProperty('--navc','#ecd9ac');cs.setProperty('--navb','#141210')} /* lighter vintage gold on dark backgrounds (AA) */
   }
   /* hero parallax (Alex, Dec 10: smooth on iPhone). Batched in rAF, cached nodes + height, no layout reads.
      On touch screens (iOS Safari) the JS scroll-tug lags the native compositor scroll and looks jerky,
@@ -224,4 +224,38 @@
   addEventListener('hashchange',function(){setTimeout(sweep,50)});
   addEventListener('scroll',function(){clearTimeout(sweep.t);sweep.t=setTimeout(sweep,250)},{passive:true});
   setTimeout(sweep,2500);
+})();
+
+/* ===== Compliance pass: accessible site menu (inert when closed, focus trap, Esc returns focus to the menu button) ===== */
+(function(){
+  var body=document.body,tab=document.getElementById('hmark'),ovl=document.querySelector('.ovl');
+  if(!tab||!ovl)return;
+  function isOpen(){return body.classList.contains('menu-open')}
+  function sync(){if(isOpen())ovl.removeAttribute('inert');else ovl.setAttribute('inert','')}
+  sync();
+  new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['class']});
+  function focusables(){
+    var list=[tab].concat([].slice.call(ovl.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')));
+    return list.filter(function(el){return el.offsetWidth||el.offsetHeight||el.getClientRects().length});
+  }
+  tab.addEventListener('click',function(){
+    if(isOpen()){var f=ovl.querySelector('a[href]');if(f)setTimeout(function(){f.focus({preventScroll:true})},60)}
+  });
+  document.addEventListener('keydown',function(e){
+    if(!isOpen())return;
+    if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();body.classList.remove('menu-open');tab.setAttribute('aria-expanded','false');tab.setAttribute('aria-label','Bucci’s Italian Scratch Kitchen. Open menu');sync();tab.focus({preventScroll:true});return}
+    if(e.key!=='Tab')return;
+    var f=focusables();if(!f.length)return;
+    var first=f[0],last=f[f.length-1],a=document.activeElement;
+    if(f.indexOf(a)<0){e.preventDefault();(e.shiftKey?last:first).focus();return}
+    if(e.shiftKey&&a===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}
+  },true);
+  // clicking a menu link closes the menu; nothing else needed
+})();
+/* HoneyBook catering form: give the embedded iframe an accessible title */
+(function(){
+  var w=document.getElementById('catering-form');if(!w)return;
+  function fix(){w.querySelectorAll('iframe').forEach(function(f){if(!f.getAttribute('title'))f.setAttribute('title','Catering request form')})}
+  fix();new MutationObserver(fix).observe(w,{childList:true,subtree:true,attributes:true,attributeFilter:['title']});
 })();
