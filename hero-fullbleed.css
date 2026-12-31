@@ -63,3 +63,59 @@ body.home main .hero:before{display:none}
    mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%);
  }
 }
+
+/* Mobile: one continuous slate photograph spanning the entire hero. */
+@media(max-width:760px){
+ body.home main .hero{
+   --hero-plate-area:clamp(280px,85vw,600px);
+   background-image:none;
+   background-color:#1c1714;
+ }
+ body.home main .hero .hero-bg{
+   background-image:none;
+   background-color:transparent;
+   -webkit-mask-image:none;
+   mask-image:none;
+ }
+ body.home main .hero:before{
+   display:block;content:"";position:absolute;inset:auto;
+   width:calc(var(--hero-plate-area) * 1.3153792);
+   height:calc(var(--hero-plate-area) * 3.1240255);
+   left:50%;top:auto;
+   bottom:calc(var(--hero-plate-area) * -0.1165840);
+   transform:translateX(-50%);
+   z-index:0;pointer-events:none;
+   background-color:#1c1714;
+   background-image:url(img/pro-hero-chicken-parm-mobile-continuous.jpg?v=20261231a);
+   background-image:image-set(url(img/pro-hero-chicken-parm-mobile-continuous.webp?v=20261231a) type('image/webp'),url(img/pro-hero-chicken-parm-mobile-continuous.jpg?v=20261231a) type('image/jpeg'));
+   background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+   -webkit-mask-image:none;mask-image:none;
+ }
+ body.home main .hero:after{
+   display:block;content:"";position:absolute;inset:0;
+   z-index:1;pointer-events:none;
+   background:
+     linear-gradient(180deg,
+       rgba(10,9,8,0.7) 0%,
+       rgba(10,9,8,0.673) 9.5%,
+       rgba(10,9,8,0.597) 19%,
+       rgba(10,9,8,0.484) 28.5%,
+       rgba(10,9,8,0.35) 38%,
+       rgba(10,9,8,0.216) 47.5%,
+       rgba(10,9,8,0.103) 57%,
+       rgba(10,9,8,0.0266) 66.5%,
+       rgba(10,9,8,0) 76%),
+     radial-gradient(ellipse 94% 57% at 50% calc(100% - var(--hero-plate-area) * .5),
+       rgba(10,9,8,0) 0%,
+       rgba(10,9,8,0) 20%,
+       rgba(10,9,8,.06) 30%,
+       rgba(10,9,8,.16) 39%,
+       rgba(10,9,8,.30) 48%,
+       rgba(10,9,8,.46) 57%,
+       rgba(10,9,8,.61) 66%,
+       rgba(10,9,8,.73) 75%,
+       rgba(10,9,8,.82) 85%,
+       rgba(10,9,8,.87) 93%,
+       rgba(10,9,8,.89) 100%);
+ }
+}
