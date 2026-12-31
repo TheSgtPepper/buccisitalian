@@ -4,7 +4,7 @@
  body.home main .hero .hero-bg{
    position:absolute;grid-column:auto;grid-row:auto;inset:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;
    margin:0;border:0;border-radius:0;box-shadow:none;z-index:0;
-   transform:none!important;will-change:auto;
+   transform:scale(1.15)!important;transform-origin:69.9% 52.1%;will-change:auto;
    background-color:#1c1714;
    background-image:url(img/pro-hero-chicken-parm-full.jpg?v=20261230f);
    background-image:image-set(url(img/pro-hero-chicken-parm-full.webp?v=20261230f) type('image/webp'),url(img/pro-hero-chicken-parm-full.jpg?v=20261230f) type('image/jpeg'));
