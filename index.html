@@ -20,8 +20,8 @@
 .runway{position:relative}
 .hero{position:relative;height:100vh;height:100svh;height:var(--heroH,100svh);min-height:640px;overflow:hidden;color:var(--cream);display:flex;align-items:center;justify-content:center}
 .hero{background:#111}
-.hero-bg{position:absolute;inset:-48px 0 0 0;background:#5a3418 url(img/pro-chicken-parm.jpg?v=20261230) left 60% / cover no-repeat;background-image:image-set(url(img/pro-chicken-parm.webp?v=20261230) type('image/webp'),url(img/pro-chicken-parm.jpg?v=20261230) type('image/jpeg'))}
-@media(max-width:760px){.hero-bg{background-image:url(img/pro-chicken-parm.jpg?v=20261230);background-image:image-set(url(img/pro-chicken-parm.webp?v=20261230) type('image/webp'),url(img/pro-chicken-parm.jpg?v=20261230) type('image/jpeg'));background-position:66% 100%}}
+.hero-bg{position:absolute;inset:-48px 0 0 0;background:#1c1714 url(img/pro-hero-chicken-parm-full.jpg?v=20261230f) center / cover no-repeat;background-image:image-set(url(img/pro-hero-chicken-parm-full.webp?v=20261230f) type('image/webp'),url(img/pro-hero-chicken-parm-full.jpg?v=20261230f) type('image/jpeg'))}
+@media(max-width:1000px){.hero-bg{background-image:url(img/pro-hero-chicken-parm-full-mobile.jpg?v=20261230f);background-image:image-set(url(img/pro-hero-chicken-parm-full-mobile.webp?v=20261230f) type('image/webp'),url(img/pro-hero-chicken-parm-full-mobile.jpg?v=20261230f) type('image/jpeg'));background-position:center}}
 .hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,9,6,.42) 0%,rgba(14,9,6,0) 22%,rgba(14,9,6,0) 78%,rgba(14,9,6,.32) 100%),radial-gradient(ellipse 52% 46% at 52% 54%,rgba(40,18,6,.42) 0%,rgba(40,18,6,.22) 55%,rgba(40,18,6,0) 100%)}
 /* hero centered like the reference: big centered headline over the photo, scroll parallax in e.js */
 @media(min-width:761px){.hero .hero-txt{padding:150px 4vw 40px}.hero .htitle h1{font-size:clamp(72px,min(13vw,21vh),220px);white-space:nowrap}.hero .what{max-width:820px;font-size:clamp(16px,1.6vw,25px)}}
@@ -344,6 +344,7 @@ html.static video.rv{clip-path:none;transform:none;transition:none}
 .mlf input[type=email]:focus{outline-color:var(--red2)}
 </style>
 <link rel="stylesheet" href="pro-photos.css?v=20261230">
+<link rel="stylesheet" href="hero-fullbleed.css?v=20261230f">
 </head><body class="home">
 <a class="skip" href="#top">Skip to main content</a>
 <header class="hdr">
